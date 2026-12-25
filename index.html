@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Luna 的圣诞抓娃娃机 · Gesture Christmas Claw 3D</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b21c2a'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-Bbsu2Wzg.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vendor-three-9UA_ILWQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/chunk-thumbs-8Gd0mRv_.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-physics-DKLB8FHk.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DNYO6OT3.css">
+  </head>
+  <body data-mood="eve">
+    <div id="stage"></div>
+
+    <div id="loading">
+      <div class="spinner"></div>
+      <p>正在点亮圣诞雪林与抓娃娃机…</p>
+    </div>
+
+    <!-- Tactile 3D Coin-Insert & Cloud-Parting Welcome Screen -->
+    <div id="welcome-screen" class="welcome-screen" role="dialog" aria-modal="true" aria-label="欢迎进入 Luna 的圣诞抓娃娃机">
+      <!-- Volumetric Cloud / Mist Curtains that visibly part outward on coin insert -->
+      <div class="cloud-curtain cloud-left" aria-hidden="true">
+        <div class="cloud-puff p1"></div>
+        <div class="cloud-puff p2"></div>
+        <div class="cloud-puff p3"></div>
+        <div class="cloud-puff p4"></div>
+        <div class="cloud-puff p5"></div>
+      </div>
+      <div class="cloud-curtain cloud-right" aria-hidden="true">
+        <div class="cloud-puff p1"></div>
+        <div class="cloud-puff p2"></div>
+        <div class="cloud-puff p3"></div>
+        <div class="cloud-puff p4"></div>
+        <div class="cloud-puff p5"></div>
+      </div>
+      <div class="welcome-stardust" id="welcome-stardust" aria-hidden="true"></div>
+
+      <div class="welcome-top-meta">
+        <span class="welcome-badge">3D WEB EXPERIENCE</span>
+        <span class="welcome-badge">MERRY CHRISTMAS</span>
+      </div>
+
+      <div class="welcome-center">
+        <div class="welcome-title-wrap">
+          <h2 class="welcome-heading">Luna 的抓娃娃机</h2>
+          <div class="welcome-sub-script">Merry Christmas</div>
+        </div>
+
+        <!-- Tactile 3D Sculpted Brass Coin + Magnetic Recessed Slot -->
+        <div class="coin-drop-arena" id="coin-drop-arena">
+          <div class="coin-home-zone">
+            <div
+              id="intro-lucky-coin"
+              class="lucky-coin-3d"
+              role="button"
+              tabindex="0"
+              aria-label="拖动幸运金币投入下方卡槽，或点击直接投币"
+            >
+              <div class="coin-edge-ring"></div>
+              <div class="coin-face">
+                <svg class="coin-relief-svg" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="41" fill="none" stroke="rgba(120,70,10,0.55)" stroke-width="2" stroke-dasharray="3 3" />
+                  <circle cx="50" cy="50" r="35" fill="none" stroke="rgba(255,244,195,0.65)" stroke-width="1.2" />
+                  <!-- Embossed Christmas Star & Claw Emblem -->
+                  <path d="M50 19 L55.5 36 L73 36 L59 46.5 L64 63.5 L50 53.5 L36 63.5 L41 46.5 L27 36 L44.5 36 Z" fill="url(#coinEmbossed)" stroke="rgba(110,60,8,0.65)" stroke-width="1.5" />
+                  <text x="50" y="79" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="1.6" fill="rgba(110,58,8,0.82)" font-family="Georgia, serif">LUCKY 2026</text>
+                  <defs>
+                    <linearGradient id="coinEmbossed" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#fff8d6" />
+                      <stop offset="50%" stop-color="#f2c14e" />
+                      <stop offset="100%" stop-color="#a86d14" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="coin-sheen"></div>
+              </div>
+            </div>
+            <div class="drag-guide-arrow" id="drag-guide-arrow" aria-hidden="true">
+              <span></span><span></span>
+            </div>
+          </div>
+
+          <!-- Sculpted Recessed Brushed-Brass Arcade Coin Acceptor -->
+          <div class="coin-acceptor-3d" id="coin-slot-target">
+            <span class="screw tl"></span><span class="screw tr"></span>
+            <span class="screw bl"></span><span class="screw br"></span>
+            <div class="acceptor-bezel">
+              <div class="acceptor-glow-ring"></div>
+              <div class="acceptor-slit"></div>
+            </div>
+            <div class="acceptor-label" id="acceptor-label">拖入幸运币 · 拨云开抓</div>
+          </div>
+        </div>
+
+        <p class="welcome-drag-hint" id="welcome-drag-hint">
+          按住上方金币拖入卡槽并松手 · 拨开云雾进入雪林
+        </p>
+
+        <div class="welcome-mode-seg" role="group" aria-label="选择初始控制方式">
+          <button type="button" id="intro-mode-keyboard" class="intro-mode-btn active" data-intro-mode="keyboard">
+            <span>⌨️</span>
+            <span>键盘 / 触屏随心抓</span>
+          </button>
+          <button type="button" id="intro-mode-gesture" class="intro-mode-btn" data-intro-mode="gesture">
+            <span>✋</span>
+            <span>开启摄像头手势</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="welcome-foot-meta">
+        <span>MUSIC BOX READY</span>
+        <span>·</span>
+        <span>CREDITS: 99</span>
+        <span>·</span>
+        <span>3D INTERACTIVE</span>
+      </div>
+    </div>
+
+    <div class="hud-viewport-shell">
+      <div class="hud-top-bar">
+        <div class="hud-top-spacer" aria-hidden="true"></div>
+
+        <header class="title-editorial">
+          <h1>Luna 的抓娃娃机</h1>
+          <div class="display-script">Merry Christmas</div>
+        </header>
+
+        <!-- Top-Right Stack: Action Bar + Settings Popover + Top-Down Aiming PiP (never overlaps) -->
+        <div class="top-right-stack">
+      <div class="top-actions">
+        <button type="button" id="btn-camera" class="pill-btn primary">
+          <span class="dot" id="cam-dot"></span>
+          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v6"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+          </svg>
+          <span id="cam-btn-label" class="full-lbl">开启摄像头手势</span>
+          <span id="cam-btn-label-short" class="short-lbl">手势</span>
+        </button>
+        <button type="button" id="btn-open-vault" class="pill-btn" title="圣诞树娃娃展示架">
+          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2l2.4 4.2L19 7l-3.2 3.2L17 15l-5-2.2L7 15l1.2-4.8L5 7l4.6-.8z"/><path d="M12 13v9"/><path d="M8 22h8"/>
+          </svg>
+          <span class="action-label">展示架</span>
+          <span class="badge" id="vault-badge">0/18</span>
+        </button>
+        <button
+          type="button"
+          id="btn-settings"
+          class="pill-btn"
+          aria-expanded="false"
+          aria-controls="settings-popover"
+          title="光影氛围与手感设置"
+        >
+          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span class="action-label">设置</span>
+        </button>
+        <button
+          type="button"
+          id="sound-toggle"
+          class="pill-btn icon-only is-pending"
+          aria-label="音效开关"
+          title="点击开启圣诞音乐与音效"
+        >
+          <svg id="sound-ico-on" class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="sound-ico-off" class="btn-ico hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="btn-fullscreen"
+          class="pill-btn icon-only"
+          aria-label="切换全屏"
+          title="全屏游玩"
+        >
+          <svg id="fs-ico-enter" class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+          </svg>
+          <svg id="fs-ico-exit" class="btn-ico hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Lightweight Secondary Settings Popover -->
+      <div class="settings-popover hidden" id="settings-popover" role="dialog" aria-label="场景与手感设置">
+        <div class="popover-head">
+          <span>场景氛围与手感</span>
+          <button type="button" class="mini-close" id="btn-close-settings" aria-label="关闭设置">✕</button>
+        </div>
+
+        <h3>光影氛围</h3>
+        <div class="seg" data-group="mood">
+          <button type="button" data-mood="eve" class="active">平安夜蓝调</button>
+          <button type="button" data-mood="morning">雪后晴昼</button>
+          <button type="button" data-mood="dusk">壁炉暖暮</button>
+          <button type="button" data-mood="rain">冬夜细雨</button>
+        </div>
+
+        <h3>物理手感</h3>
+        <div class="seg seg-two" data-group="difficulty">
+          <button type="button" data-diff="real" class="active">真实抓力</button>
+          <button type="button" data-diff="friendly">友好必中</button>
+        </div>
+
+        <div class="switch-list">
+          <label class="switch">
+            <input type="checkbox" id="toggle-snow" checked />
+            <span class="track"></span>
+            <span class="label-text">漫天飘雪</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="toggle-touchpad" />
+            <span class="track"></span>
+            <span class="label-text">触屏虚拟按键</span>
+          </label>
+        </div>
+
+        <div class="popover-QuickRow">
+          <button type="button" id="btn-open-batch" class="mini-ghost accent">选机台 / 换娃娃</button>
+          <button type="button" id="btn-quick-refresh" class="mini-ghost">随机刷新</button>
+        </div>
+      </div>
+
+      <!-- Top-Down Orthographic Aiming PiP (shown automatically in 抓捕特写 view) -->
+      <div class="topdown-pip hidden" id="topdown-pip">
+        <div class="topdown-head">
+          <span>俯视瞄准镜</span>
+          <small>前后 / 左右对位</small>
+        </div>
+        <div class="topdown-viewport" id="topdown-viewport">
+          <span class="chute-label">出货口</span>
+        </div>
+      </div>
+      </div><!-- /.top-right-stack -->
+      </div><!-- /.hud-top-bar -->
+
+      <div class="hud-bottom-stack">
+        <!-- Live Claw Phase Banner (Cleanly perched above bottom-center quick bar) -->
+        <div class="phase-toast" id="phase-banner">
+          <span class="phase-tag" id="phase-tag">瞄准中</span>
+          <span class="phase-text" id="phase-text">方向键 / WASD 移动天车 · 按一次空格自动下钩带回</span>
+        </div>
+
+        <!-- Bottom-Center Gilded Quick Camera & Festive Action Bar -->
+        <div class="camera-quick-bar" id="camera-quick-bar" role="toolbar" aria-label="视角快速切换与机台操作">
+          <div class="quick-cam-group" data-group="camera">
+            <button type="button" data-camera="hero" class="quick-btn active" title="正面全景 (快捷键 1)">
+              <kbd>1</kbd><span class="full-lbl">正面全景</span><span class="short-lbl">全景</span>
+            </button>
+            <button type="button" data-camera="claw" class="quick-btn" title="抓捕特写 + 俯视瞄准镜 (快捷键 2)">
+              <kbd>2</kbd><span class="full-lbl">抓捕特写</span><span class="short-lbl">特写</span>
+            </button>
+            <button type="button" data-camera="side" class="quick-btn" title="侧面校准 (快捷键 3)">
+              <kbd>3</kbd><span class="full-lbl">侧面校准</span><span class="short-lbl">侧面</span>
+            </button>
+            <button type="button" data-camera="panorama" class="quick-btn" title="雪林环绕 (快捷键 4)">
+              <kbd>4</kbd><span class="full-lbl">雪林环绕</span><span class="short-lbl">环绕</span>
+            </button>
+          </div>
+
+          <button type="button" id="reset-view" class="quick-btn icon-sq" title="复位正面视角 (快捷键 R)" aria-label="复位视角">
+            <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+            </svg>
+          </button>
+
+          <span class="bar-divider" aria-hidden="true"></span>
+
+          <button type="button" id="btn-quick-refresh-bar" class="quick-btn festive-refresh" title="随机刷新一机新娃娃">
+            <svg class="btn-ico refresh-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+            </svg>
+            <span class="full-lbl">随机刷新</span><span class="short-lbl">刷新</span>
+          </button>
+
+          <button type="button" id="btn-quick-batch-bar" class="quick-btn festive-batch" title="选择机台主题与娃娃配比">
+            <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+            </svg>
+            <span class="full-lbl">换娃娃</span><span class="short-lbl">换娃</span>
+          </button>
+
+          <button type="button" id="btn-mobile-pip" class="quick-btn mobile-only-pip" aria-expanded="false" title="展开/收起手势窗">
+            <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+            </svg>
+          </button>
+        </div>
+      </div><!-- /.hud-bottom-stack -->
+    </div><!-- /.hud-viewport-shell -->
+
+    <!-- Floating Hover Tooltip for Interactive 3D Props -->
+    <div id="hover-tooltip" class="hover-tooltip hidden" aria-hidden="true"></div>
+
+    <!-- Borderless Festive "Merry Christmas" Art-Type Burst Overlay (on Gift Box click) -->
+    <div class="merry-burst-overlay hidden" id="merry-burst-overlay" role="status" aria-live="polite">
+      <div class="merry-burst-card">
+        <svg class="merry-art-svg" viewBox="-75 0 570 360" xmlns="http://www.w3.org/2000/svg" aria-label="Merry Christmas">
+          <!-- Top-right Pine Tree Brush Stroke -->
+          <path d="M238 22 C226 52 204 72 178 90 C206 78 226 62 239 40 C244 64 256 82 282 95 C262 96 251 98 242 96 C256 112 272 124 294 132 C269 135 253 136 242 134 C253 148 262 158 270 165 C258 176 244 176 232 162 C238 148 232 136 226 128 C236 127 248 124 256 122 C244 110 232 98 226 88 C236 86 248 84 254 82 C244 66 239 46 238 22 Z" fill="#5b821e" />
+
+          <!-- Bursting Gold Stars -->
+          <g fill="#e6b042">
+            <polygon class="burst-star s1" points="86,152 91,163 103,164 94,172 96,184 86,178 76,184 78,172 69,164 81,163" />
+            <polygon class="burst-star s2" points="66,186 73,200 89,202 77,213 80,228 66,220 52,228 55,213 43,202 59,200" />
+            <polygon class="burst-star s3" points="342,148 349,163 366,165 353,177 356,194 342,185 328,194 331,177 318,165 335,163" />
+            <polygon class="burst-star s4" points="364,264 369,274 380,275 372,282 374,293 364,287 354,293 356,282 348,275 359,274" />
+            <polygon class="burst-star s5" points="68,302 73,312 84,313 76,320 78,331 68,325 58,331 60,320 52,313 63,312" />
+          </g>
+
+          <!-- Tilted Hand-Lettered Merry Christmas -->
+          <g transform="rotate(-7.5 210 225)">
+            <text x="206" y="206" text-anchor="middle" fill="#c71d28" stroke="#fff7eb" stroke-width="5" paint-order="stroke" font-family="'Brush Script MT', 'Snell Roundhand', 'Segoe Script', Georgia, serif" font-style="italic" font-weight="700" font-size="68">Merry</text>
+            <text x="210" y="274" text-anchor="middle" fill="#c71d28" stroke="#fff7eb" stroke-width="5" paint-order="stroke" font-family="'Brush Script MT', 'Snell Roundhand', 'Segoe Script', Georgia, serif" font-style="italic" font-weight="700" font-size="68">Christmas</text>
+            <path d="M150 306 Q215 300 278 286 Q218 308 150 308 Z" fill="#c71d28" />
+          </g>
+        </svg>
+        <div class="merry-cn-line">✦ 圣诞节快乐 · 愿你抓到心仪的娃娃 ✦</div>
+      </div>
+    </div>
+
+    <!-- Santa Airdrop Funny / Warm Holiday Coupon Overlay -->
+    <div class="santa-airdrop-overlay hidden" id="santa-airdrop-overlay" role="dialog" aria-live="polite">
+      <div class="santa-coupon-card">
+        <div class="coupon-kicker">SANTA AIRDROP · 圣诞老人神秘空投</div>
+        <div class="coupon-emoji" id="airdrop-emoji">🎅</div>
+        <h3 id="airdrop-title">恭喜获得【0 元无门槛圣诞优惠券】</h3>
+        <p id="airdrop-desc">Ho Ho Ho！今晚你许下的所有圣诞愿望，圣诞老爷爷全部帮你免单！</p>
+        <div class="coupon-stamp" id="airdrop-stamp">VALID TONIGHT · 快乐加倍卡</div>
+        <button type="button" class="pill-btn primary" id="btn-close-airdrop">开心收下！</button>
+      </div>
+    </div>
+
+    <!-- Victory Catch Toast -->
+    <div class="catch-toast hidden" id="catch-toast">
+      <span class="catch-emoji">🎄</span>
+      <div>
+        <strong id="catch-title">抓到啦！</strong>
+        <p id="catch-sub">已收入圣诞展示库</p>
+      </div>
+    </div>
+
+    <div class="hud">
+      <!-- Mobile Focused Play Exit Pill (top-left in mobile claw mode) -->
+      <button type="button" id="btn-mobile-exit-play" class="mobile-exit-play hidden">
+        <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        <span>返回全景</span>
+      </button>
+
+      <!-- Mobile Overview Single Primary Capsule (frees 88%+ viewport!) -->
+      <div class="mobile-overview-bar" id="mobile-overview-bar">
+        <button type="button" id="btn-mobile-start-play" class="m-play-cta">
+          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v7"/><circle cx="12" cy="12" r="2.5"/><path d="M9.5 14L7 19l2.5 1"/><path d="M14.5 14L17 19l-2.5 1"/>
+          </svg>
+          <span>开始抓娃娃</span>
+        </button>
+        <button type="button" id="btn-mobile-drawer" class="m-icon-btn" aria-expanded="false" title="视角与刷新">
+          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+        <button type="button" id="btn-mobile-batch-fast" class="m-icon-btn" title="换娃娃">
+          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Translucent 360° Touch Virtual Joystick + Light Grab Button -->
+      <div class="touch-controls hidden" id="touch-controls" aria-label="触屏虚拟摇杆与抓取控制">
+        <div class="touch-joystick" id="touch-joystick" role="slider" aria-label="单指摇杆控制天车移动">
+          <div class="joystick-ring"></div>
+          <div class="joystick-knob" id="touch-stick-knob"></div>
+        </div>
+
+        <button type="button" class="touch-grab-btn" id="btn-touch-grab">
+          <span class="grab-icon" id="touch-grab-icon">🪝</span>
+          <span class="grab-label" id="touch-grab-label">下钩</span>
+        </button>
+      </div>
+
+      <!-- Bottom-Center quick bar is now inside .hud-viewport-shell > .hud-bottom-stack -->
+
+      <!-- Bottom-Right Minimal Gesture Dock (collapsed pill by default when camera off -> reveals Giant Tree!) -->
+      <div class="panel panel-right" id="camera-dock">
+        <div class="pip-card" id="pip-card">
+          <div class="pip-card-head">
+            <span class="gesture-chip" id="gesture-chip">键盘 / 触屏模式</span>
+            <button type="button" id="btn-collapse-pip" class="mini-close" title="收起手势窗" aria-label="收起手势窗">－</button>
+          </div>
+          <div class="pip-viewport">
+            <video id="webcam-video" playsinline muted></video>
+            <canvas id="hand-overlay" width="240" height="180"></canvas>
+            <div class="pip-placeholder" id="pip-placeholder">
+              <p>未开启摄像头</p>
+              <span>方向键 / WASD 移动 · 按一次空格自动下钩带回（途中再按提前松爪）</span>
+            </div>
+          </div>
+          <div class="pip-footer">
+            <span class="hint-mini" id="control-hint">拖拽旋转 · 滚轮缩放 · 空格下钩</span>
+            <span class="remaining-chip" id="remaining-chip">机内 18 只</span>
+          </div>
+        </div>
+
+        <div class="pip-collapsed-bar" id="pip-collapsed-bar">
+          <span class="collapsed-status" id="collapsed-mode-chip">键盘模式</span>
+          <span class="collapsed-sep">·</span>
+          <span class="collapsed-rem" id="collapsed-remaining-chip">机内 18 只</span>
+          <button type="button" id="btn-expand-pip" class="mini-ghost" aria-expanded="false">展开手势窗</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 1: Dual-Tab Streamlined Machine & Plushie Selector -->
+    <div class="modal-backdrop hidden" id="modal-batch">
+      <div class="modal-card modal-card-v6">
+        <div class="modal-head modal-head-v6">
+          <h2>更换机台娃娃</h2>
+          <div class="batch-tabs" role="tablist">
+            <button type="button" class="batch-tab active" data-tab="themes" role="tab" aria-selected="true">主题机台（一键换整机）</button>
+            <button type="button" class="batch-tab" data-tab="custom" role="tab" aria-selected="false">自由挑款（18款混搭）</button>
+          </div>
+          <button type="button" class="close-btn" data-close="modal-batch">✕</button>
+        </div>
+
+        <div id="tab-themes" class="batch-tab-panel">
+          <div class="batch-grid batch-grid-v6" id="batch-cards"></div>
+          <div class="batch-themes-foot">
+            <button type="button" class="pill-btn primary" id="btn-modal-random">🎲 随机混搭一整机（18只）</button>
+            <span class="batch-hint-note">点击任一主题立即更换机内全部娃娃</span>
+          </div>
+        </div>
+
+        <div id="tab-custom" class="batch-tab-panel hidden">
+          <div class="section-row">
+            <h4>跨批次自由混搭（点击多选）</h4>
+            <div class="section-actions">
+              <button type="button" class="mini-ghost" id="btn-select-all">全选 18 款</button>
+              <button type="button" class="mini-ghost" id="btn-clear-sel">清空</button>
+            </div>
+          </div>
+          <div class="plush-picker-grid" id="plush-picker-grid"></div>
+          <div class="modal-foot">
+            <span class="sel-summary" id="sel-summary">已选 6 款</span>
+            <button type="button" class="pill-btn primary" id="btn-apply-custom">装填所选娃娃进当前机台</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D-Anchored Interactive Hotspots (Cottage Showcase & Machine Refresh) -->
+    <div class="world-hotspot" id="cottage-hotspot" title="点击打开娃娃展示架">
+      <button type="button" id="btn-cottage-vault" class="hotspot-pill cottage-pill">
+        <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>娃娃展示屋</span>
+        <span class="h-badge" id="cottage-vault-badge">0/18</span>
+      </button>
+    </div>
+
+    <div class="world-hotspot" id="machine-hotspot">
+      <button type="button" id="btn-machine-refresh" class="hotspot-pill refresh-pill" title="随机刷新一机新娃娃">
+        <svg class="btn-ico refresh-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+        </svg>
+        <span>随机刷新</span>
+      </button>
+      <button type="button" id="btn-machine-batch" class="hotspot-pill batch-pill" title="挑选机台与娃娃批次">
+        <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+        </svg>
+        <span>换娃娃</span>
+      </button>
+    </div>
+
+    <!-- Modal 2: Full-Screen Borderless 3D Christmas Tree Display Shelf -->
+    <div class="modal-backdrop vault-fullscreen hidden" id="modal-vault">
+      <!-- Top Floating Minimal Stats Pill -->
+      <div class="shelf-top-bar">
+        <div class="shelf-title-pill">
+          <span class="s-star">⭐</span>
+          <strong>圣诞树娃娃展示架</strong>
+          <span class="s-sep">|</span>
+          <span>抓取 <b id="stat-attempts">0</b> 次</span>
+          <span>抓获 <b id="stat-caught">0</b> 只</span>
+          <span>命中 <b id="stat-rate">0%</b></span>
+          <span>图鉴 <b id="stat-unlocked">0 / 18</b></span>
+        </div>
+      </div>
+
+      <!-- Giant Borderless 3D Christmas Tree Shelf Canvas -->
+      <div class="tree-shelf-fullscreen" id="tree-shelf-stage"></div>
+
+      <!-- Bottom Floating Plushie Caption + Close Controls -->
+      <div class="shelf-bottom-bar">
+        <div class="shelf-caption-pill" id="shelf-caption">
+          <strong id="inspector-name">拖拽旋转 · 滚轮放大观赏</strong>
+          <span id="inspector-sub">点击圣诞树架上的任意娃娃查看详情与数量</span>
+        </div>
+        <div class="shelf-bottom-actions shelf-unified-capsule">
+          <button type="button" class="mini-ghost shelf-arrange-btn" id="btn-shelf-arrange">整理摆放</button>
+          <button type="button" class="mini-ghost" id="btn-shelf-reset-order">恢复默认</button>
+          <button type="button" class="mini-ghost" id="btn-shelf-poster">📷 保存海报</button>
+          <button type="button" class="mini-ghost danger" id="btn-reset-vault" title="清空收集记录">重置</button>
+          <button type="button" class="catch-close-circle" data-close="modal-vault" aria-label="关闭">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 3: Studio-Lit Glass Showcase Catch Celebration -->
+    <div class="modal-backdrop hidden" id="modal-catch">
+      <div class="catch-soft-glow" aria-hidden="true"></div>
+      <div class="catch-card-shell">
+        <div class="catch-top-title">✦ 恭喜获得圣诞限定藏品 ✦</div>
+
+        <div class="catch-showcase-card">
+          <div class="catch-stage-wrap showcase-stage" id="catch-stage">
+            <span class="drag-hint top-corner">拖拽 360° 观赏</span>
+          </div>
+
+          <div class="catch-nameplate">
+            <div class="nameplate-badges">
+              <span class="holo-batch" id="catch-batch-pill">经典红金</span>
+              <span class="holo-count" id="catch-count-pill">已收藏 ×1</span>
+            </div>
+            <h2 id="catch-modal-title">蝴蝶结白兔</h2>
+            <div class="catch-en" id="catch-en-name">Ribbon Bunny</div>
+            <p class="catch-desc" id="catch-detail-desc">
+              奶油白软绒垂耳兔，颈间系着正红丝绒大蝴蝶结与一枚清脆金色小铃铛。
+            </p>
+            <div class="catch-cta-row">
+              <button type="button" class="catch-cta secondary" id="btn-catch-to-vault">打开圣诞树展示架</button>
+              <button type="button" class="catch-cta primary" id="btn-catch-continue">收下并继续抓</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catch-progress-line" id="catch-progress-pill">✦ 展示屋图鉴进度 1 / 18 · 已摆上圣诞树展示架 ✦</div>
+
+        <button type="button" class="catch-close-circle" data-close="modal-catch" aria-label="关闭">✕</button>
+      </div>
+    </div>
+
+  </body>
+</html>
